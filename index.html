@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Trafik SKTBT 2027</title>
+<meta name="claude:search" content="Simulasi 3D pergerakan trafik SK Taman Bukit Tiram 2027. Kereta berhenti di Khemah 1, 2 dan 3, murid turun dan berjalan melalui lintasan ke sekolah, kemudian kereta dan van keluar mengikut anak panah. Ada mod hadir dan pulang, tahap trafik, kelajuan dan sudut kamera. School traffic simulation, drop-off zone, 3D campus.">
+<meta name="theme-color" content="#23070D">
+<style>
+@font-face{font-family:Gemilang;src:url(fonts/gemilang.woff) format("woff")}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Regular.woff) format("woff");font-weight:400}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-Medium.woff) format("woff");font-weight:500}
+@font-face{font-family:Fira;src:url(fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600}
+:root{color-scheme:dark;--lak:#23070D;--lak2:#3B0D17;--gading:#FBF1DA;--redup:#D9BFA0;--emas:#F5D061;--emas2:#B8862B;--logam:linear-gradient(178deg,#FFF1BE 0%,#EFCB66 30%,#C99738 62%,#EBC35A 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#9fb9c9;color:var(--gading);font:400 15px/1.4 Fira,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:600 14px/1 Fira,system-ui,sans-serif;color:#2A0E04;cursor:pointer;touch-action:manipulation;border:0;min-height:44px;padding:0 13px;background:var(--logam);border-radius:5px;box-shadow:inset 0 1px 0 #FFFBE6,inset 0 -2px 1px rgba(92,58,14,.6);white-space:nowrap}
+button:active{filter:brightness(.9)}button[aria-pressed=true]{background:linear-gradient(178deg,#7A0A17,#B01222 50%,#8C0C1A);color:#FFEFC0;box-shadow:inset 0 0 0 1.5px #E9C04F}
+:focus-visible{outline:3px solid #23B4C4;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0;cursor:grab}#gl:active{cursor:grabbing}
+.papan{background:rgba(35,7,13,.93);box-shadow:inset 0 0 0 1.5px var(--emas2);border-radius:8px}
+#label{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#label span{position:absolute;left:0;top:0;padding:3px 9px;font-weight:600;font-size:13px;white-space:nowrap;border-radius:4px;background:rgba(255,250,236,.94);color:#2A0E04;box-shadow:0 1px 4px rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
+#label .arah{background:#23070D;color:var(--emas)}#label .hadir{background:#C9211D;color:#fff}#label .pulang{background:#2130C8;color:#fff}
+#atas{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}#atas>*{pointer-events:auto}
+#jenama{display:flex;align-items:center;gap:11px;padding:8px 18px 8px 11px}#jenama img{height:46px}
+h1{margin:0;font:400 20px/1.1 Gemilang,sans-serif;letter-spacing:.02em;color:var(--emas)}#jenama p{margin:3px 0 0;font-size:13px;color:var(--redup)}
+#mod{display:flex;gap:5px;padding:5px}
+#angka{position:fixed;top:88px;right:12px;width:232px;padding:12px 15px;margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;align-items:baseline;font-size:14px}
+#angka dt{color:var(--redup)}#angka dd{margin:0;font-weight:600;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+#status{position:fixed;left:50%;transform:translateX(-50%);bottom:136px;padding:8px 15px;font-weight:500;text-align:center;max-width:calc(100% - 24px)}#status:empty{display:none}
+#alat{position:fixed;right:12px;bottom:140px;display:flex;flex-direction:column;gap:6px}#alat button{width:44px;padding:0;display:grid;place-items:center}
+#dok{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);bottom:12px;padding:8px;display:grid;gap:7px}
+#dok>div{display:flex;gap:6px;justify-content:center;align-items:center}
+#kam{overflow-x:auto;scrollbar-width:none;justify-content:safe center!important}#kam::-webkit-scrollbar{display:none}#kam button{flex:none}
+#main{width:52px;display:grid;place-items:center;padding:0}#main .m{display:none}#main.jeda .m{display:block}#main.jeda .j{display:none}#laju{width:52px;padding:0}
+#trafik{display:flex;gap:6px;align-items:center;margin-left:8px}#trafik span{color:var(--redup);font-size:14px}
+#muat{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--lak);text-align:center;padding:24px;transition:opacity .6s}#muat.siap{opacity:0;pointer-events:none}#muat img{height:110px}#muat strong{font:400 clamp(26px,6vw,44px)/1.1 Gemilang,sans-serif;color:var(--emas)}#muat p{margin:0;max-width:44ch}
+@media(max-width:760px){
+#jenama img:first-child,#jenama p{display:none}#jenama{padding:6px 11px 6px 7px;gap:8px}#jenama img{height:36px}h1{font-size:15px}#atas{top:8px;left:8px;right:8px;gap:8px}#mod button{padding:0 10px}
+#angka{top:70px;right:8px;left:8px;width:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;padding:7px 10px;font-size:13px;line-height:1.2}#angka dt{grid-row:2;text-align:center}#angka dd{grid-row:1;text-align:center;font-size:17px}#angka .l{display:none}
+#dok{left:8px;right:8px;bottom:8px;width:auto;max-width:none;padding:7px}#trafik span{display:none}#trafik{margin-left:0;gap:5px}#dok button{padding:0 10px}#main,#laju{width:44px;padding:0!important}#alat{right:8px;bottom:134px}#label span{font-size:13px;padding:2px 7px}}
+@media(max-height:560px){#angka{display:none}#alat{bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Simulasi 3D trafik sekolah. Seret untuk memutar, cubit atau tatal untuk zum, ketik kenderaan untuk mengikutinya."></canvas>
+<div id="label" aria-hidden="true"></div>
+<header id="atas">
+  <div id="jenama" class="papan"><img src="assets/logo-kpm-jata.png" alt="Kementerian Pendidikan Malaysia"><img src="assets/logo-sktbt.png" alt="Lencana SK Taman Bukit Tiram"><div><h1>Simulasi Trafik 2027</h1><p>SK Taman Bukit Tiram</p></div></div>
+  <div id="mod" class="papan" role="group" aria-label="Waktu"><button type="button" data-m="hadir" aria-pressed="true">Hadir</button><button type="button" data-m="pulang" aria-pressed="false">Pulang</button></div>
+</header>
+<dl id="angka" class="papan">
+  <dt>Kereta selesai</dt><dd id="aKereta">0</dd>
+  <dt id="nMurid">Murid tiba di sekolah</dt><dd id="aMurid">0</dd>
+  <dt>Kereta beratur</dt><dd id="aBaris">0</dd>
+  <dt>Purata masa giliran</dt><dd id="aPurata">–</dd>
+  <dt class="l">Masa simulasi</dt><dd class="l" id="aMasa">0:00</dd>
+</dl>
+<div id="status" class="papan" role="status"></div>
+<div id="alat">
+  <button type="button" id="lbl" aria-pressed="true" aria-label="Label tempat"><svg viewBox="0 0 24 24"><path d="M4 5h10l6 7-6 7H4z"/><path d="M8 12h.01"/></svg></button>
+  <button type="button" id="pan" aria-pressed="false" aria-label="Seret untuk menggeser"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3"/></svg></button>
+  <button type="button" id="zin" aria-label="Zum masuk"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="zut" aria-label="Zum keluar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+</div>
+<nav id="dok" class="papan" aria-label="Kawalan simulasi">
+  <div id="kam" role="group" aria-label="Sudut kamera">
+    <button type="button" data-k="semua" aria-pressed="true">Keseluruhan</button><button type="button" data-k="khemah" aria-pressed="false">Khemah</button><button type="button" data-k="van" aria-pressed="false">Van</button><button type="button" data-k="lintas" aria-pressed="false">Lintasan</button><button type="button" data-k="pagar" aria-pressed="false">Pintu pagar</button><button type="button" data-k="atas" aria-pressed="false">Pelan atas</button><button type="button" data-k="ikut" aria-pressed="false">Ikut kereta</button>
+  </div>
+  <div>
+    <button type="button" id="main" aria-label="Jeda simulasi"><svg class="j" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg><svg class="m" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
+    <button type="button" id="laju" aria-label="Kelajuan 1 kali">1x</button>
+    <div id="trafik" role="group" aria-label="Tahap trafik"><span>Trafik</span><button type="button" aria-pressed="false">Lengang</button><button type="button" aria-pressed="true">Biasa</button><button type="button" aria-pressed="false">Sesak</button></div>
+  </div>
+</nav>
+<div id="muat"><img src="assets/logo-sktbt.png" alt=""><strong>Simulasi Trafik 2027</strong><p>Menyediakan kampus dan jalan…</p></div>
+<script src="js/data.js"></script>
+<script src="js/pautan.js"></script>
+<script src="js/tapak.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/model.js"></script>
+<script src="js/simulasi.js"></script>
+<script src="js/papar.js"></script>
+</body>
+</html>
