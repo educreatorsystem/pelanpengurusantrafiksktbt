@@ -23,7 +23,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .papan{background:rgba(35,7,13,.93);box-shadow:inset 0 0 0 1.5px var(--emas2);border-radius:8px}
 #label{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #label span{position:absolute;left:0;top:0;padding:3px 9px;font-weight:600;font-size:13px;white-space:nowrap;border-radius:4px;background:rgba(255,250,236,.94);color:#2A0E04;box-shadow:0 1px 4px rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
-#label .arah{background:#23070D;color:var(--emas)}#label .hadir{background:#C9211D;color:#fff}#label .pulang{background:#2130C8;color:#fff}
+#label .arah{background:#23070D;color:var(--emas)}#label .larang{background:#C9211D;color:#fff}#label .hadir{background:#C9211D;color:#fff}#label .pulang{background:#2130C8;color:#fff}
 #atas{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}#atas>*{pointer-events:auto}
 #jenama{display:flex;align-items:center;gap:11px;padding:8px 18px 8px 11px}#jenama img{height:46px}
 h1{margin:0;font:400 20px/1.1 Gemilang,sans-serif;letter-spacing:.02em;color:var(--emas)}#jenama p{margin:3px 0 0;font-size:13px;color:var(--redup)}
@@ -54,9 +54,9 @@ h1{margin:0;font:400 20px/1.1 Gemilang,sans-serif;letter-spacing:.02em;color:var
   <div id="mod" class="papan" role="group" aria-label="Waktu"><button type="button" data-m="hadir" aria-pressed="true">Hadir</button><button type="button" data-m="pulang" aria-pressed="false">Pulang</button></div>
 </header>
 <dl id="angka" class="papan">
-  <dt>Kereta selesai</dt><dd id="aKereta">0</dd>
+  <dt>Kereta dan van selesai</dt><dd id="aKereta">0</dd>
   <dt id="nMurid">Murid tiba di sekolah</dt><dd id="aMurid">0</dd>
-  <dt>Kereta beratur</dt><dd id="aBaris">0</dd>
+  <dt>Kenderaan beratur</dt><dd id="aBaris">0</dd>
   <dt>Purata masa giliran</dt><dd id="aPurata">–</dd>
   <dt class="l">Masa simulasi</dt><dd class="l" id="aMasa">0:00</dd>
 </dl>
@@ -69,7 +69,7 @@ h1{margin:0;font:400 20px/1.1 Gemilang,sans-serif;letter-spacing:.02em;color:var
 </div>
 <nav id="dok" class="papan" aria-label="Kawalan simulasi">
   <div id="kam" role="group" aria-label="Sudut kamera">
-    <button type="button" data-k="semua" aria-pressed="true">Keseluruhan</button><button type="button" data-k="khemah" aria-pressed="false">Khemah</button><button type="button" data-k="van" aria-pressed="false">Van</button><button type="button" data-k="lintas" aria-pressed="false">Lintasan</button><button type="button" data-k="pagar" aria-pressed="false">Pintu pagar</button><button type="button" data-k="atas" aria-pressed="false">Pelan atas</button><button type="button" data-k="ikut" aria-pressed="false">Ikut kereta</button>
+    <button type="button" data-k="semua" aria-pressed="true">Keseluruhan</button><button type="button" data-k="khemah" aria-pressed="false">Khemah</button><button type="button" data-k="motor" aria-pressed="false">Laluan motor</button><button type="button" data-k="lintas" aria-pressed="false">Lintasan</button><button type="button" data-k="pagar" aria-pressed="false">Pintu pagar</button><button type="button" data-k="atas" aria-pressed="false">Pelan atas</button><button type="button" data-k="ikut" aria-pressed="false">Ikut kereta</button>
   </div>
   <div>
     <button type="button" id="main" aria-label="Jeda simulasi"><svg class="j" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg><svg class="m" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
@@ -417,10 +417,15 @@ window.SKQR = function (teks) {
       teks('rnr', 'SURAU RnR', 1250, 1330, 420, 90, '#0E4A3A', '#FFF3C4', 52); teks('mtr', 'TEMPAT TURUN BERMOTOR', 620, 1530, 620, 80, '#23070D', '#F5D061', 44);
       reg('P', 1250, 1430, 180, 180); g.fillStyle = '#1F4E96'; g.fillRect(1250, 1430, 180, 180); g.fillStyle = '#fff'; g.font = '600 150px Fira'; g.fillText('P', 1340, 1526);
       reg('xP', 1440, 1430, 180, 180); g.fillStyle = '#fff'; g.beginPath(); g.arc(1530, 1520, 86, 0, 7); g.fill(); g.fillStyle = '#111'; g.font = '600 120px Fira'; g.fillText('P', 1530, 1526); g.strokeStyle = '#E11B1B'; g.lineWidth = 18; g.beginPath(); g.arc(1530, 1520, 76, 0, 7); g.moveTo(1478, 1468); g.lineTo(1582, 1572); g.stroke();
+      reg('xM', 1440, 1620, 180, 180); g.fillStyle = '#fff'; g.beginPath(); g.arc(1530, 1710, 88, 0, 7); g.fill(); g.fillStyle = '#D5161B'; g.beginPath(); g.arc(1530, 1710, 80, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(1476, 1696, 108, 28);
+      teks('mS', 'MOTOSIKAL SAHAJA', 620, 1625, 620, 90, '#0B4EA2', '#FFFFFF', 54);
+      /* tulisan putih lutsinar untuk dicat di atas jalan */
+      g.clearRect(620, 1830, 900, 110); g.fillStyle = '#F4F2EA'; g.font = '600 98px Fira'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MOTOSIKAL SAHAJA', 1070, 1888, 890);
       reg('lint', 1250, 1620, 180, 180); g.fillStyle = '#F7C51E'; g.fillRect(1250, 1620, 180, 180); g.fillStyle = '#111'; g.beginPath(); g.arc(1340, 1656, 16, 0, 7); g.fill(); g.lineWidth = 16; g.lineCap = 'round'; g.strokeStyle = '#111'; g.beginPath(); g.moveTo(1340, 1684); g.lineTo(1338, 1724); g.lineTo(1310, 1776); g.moveTo(1338, 1724); g.lineTo(1368, 1774); g.moveTo(1310, 1716); g.lineTo(1340, 1688); g.lineTo(1372, 1712); g.stroke();
     },
 
     tanah(b) {
+      const cat = (q) => { const u0 = 620 / 2048, u1 = 1520 / 2048, v0 = 1830 / 2048, v1 = 1940 / 2048; b.quad(...q.map(p => [p[0], .1, p[1]]), '#FFFFFF', 7, [[u0, v1], [u1, v1], [u1, v0], [u0, v0]]); };
       const P = (q, w, m = 9) => b.poly(q, 0, w, m);
       P([[-64, 118], [2, 127], [130, 125], [130, 240], [-64, 240]], RUM, 8); P(kotak(81.5, 116.6, 1500, 125.2), RUM, 8); P(kotak(-10, 189, 2, 1500), RUM, 8);
       /* jalan */
@@ -432,6 +437,7 @@ window.SKQR = function (teks) {
       P(kotak(84, 128, 104, 176), '#A9A59A');
       /* laluan pemandu (jalur lebih gelap) */
       P([[1, 144.6], [45, 144.6], [50.6, 149], [50.6, 180.2], [45.4, 180.2], [45.4, 151.4], [44, 149.6], [1, 149.6]], '#8C8981');
+      P(kotak(44, 144.6, 57, 149.6), '#8C8981'); P(kotak(51.8, 149, 57, 180.2), '#8C8981');
       const G = (p, w = .14, c = PTH) => b.garis(p, w, 0, c);
       const putus = (x0, z0, x1, z1, l = 3, j = 7) => { const L = Math.hypot(x1 - x0, z1 - z0), u = (x1 - x0) / L, v = (z1 - z0) / L; for (let d = 1; d + l < L; d += j) G([[x0 + u * d, z0 + v * d], [x0 + u * (d + l), z0 + v * (d + l)]]); };
       putus(-20, 185, -10, 185); putus(3, 185, 72, 185); putus(83, 185, 300, 185); putus(-4, 127, -4, 179); putus(24, 120.9, 73, 120.9); putus(2, 120.9, 12, 120.9); putus(77.5, 126, 77.5, 179); putus(-28, 192, -28, 400);
@@ -446,12 +452,18 @@ window.SKQR = function (teks) {
       for (let z = 128; z < 174; z += 3) G([[-32.6, z + 2.4], [-23.4, z]], .22, '#E9B92E');
       /* anak panah merah (hadir) dan biru, kedudukan mengikut pelan */
       const U = -Math.PI / 2, B = Math.PI / 2, KR = Math.PI;
-      [[-16, 182.5, 0], [-1.5, 168, U], [-1.5, 157, U], [11, 147, 0], [18, 147, 0], [25, 147, 0], [48, 154.5, B], [48, 166, B], [54.4, 171.5, B], [66, 182.5, 0], [96, 182.5, 0], [124, 182.5, 0]].forEach(a => panah(b, a[0], a[1], a[2], MRH, 1.05));
+      [[-16, 182.5, 0], [-1.5, 168, U], [-1.5, 157, U], [11, 147, 0], [18, 147, 0], [25, 147, 0], [48, 154.5, B], [54.4, 158, B], [48, 166, B], [54.4, 171.5, B], [66, 182.5, 0], [96, 182.5, 0], [124, 182.5, 0]].forEach(a => panah(b, a[0], a[1], a[2], MRH, 1.05));
       [[110, 187.5, KR], [62, 187.5, KR], [20, 187.5, KR], [-14, 187.5, KR], [-25.5, 200, B]].forEach(a => panah(b, a[0], a[1], a[2], BRU, 1.05));
-      [[75.5, 160, U], [75.5, 135, U], [68.5, 122.7, KR], [63.7, 133, B], [40, 122.7, KR], [58, 118.8, 0], [79.5, 140, B], [-6.5, 150, U]].forEach(a => panah(b, a[0], a[1], a[2], '#EDEBE2', .8));
+      [[75.5, 160, U], [75.5, 135, U], [68.5, 122.7, KR], [40, 122.7, KR], [58, 118.8, 0], [79.5, 140, B], [-6.5, 150, U]].forEach(a => panah(b, a[0], a[1], a[2], '#EDEBE2', .8));
+      /* tulisan jalan dan pangkah pada laluan yang ditutup */
+      cat([[46, 123.7], [57, 123.7], [57, 121.7], [46, 121.7]]); cat([[76.6, 153], [76.6, 142], [74.4, 142], [74.4, 153]]);
+      G([[61.9, 128.5], [65.5, 141.5]], .5, MRH); G([[65.5, 128.5], [61.9, 141.5]], .5, MRH);
     },
 
     binaan(b, { dirian, papan, C }) {
+      /* laluan ditutup kepada kereta dan van: palang merah putih di kedua-dua hujung */
+      [125.3, 145.2].forEach(z => { for (let i = 0; i < 10; i++) b.box(61.3 + i * .48, .62, z - .05, 61.78 + i * .48, .92, z + .05, i % 2 ? '#FFFFFF' : '#D5161B', 0); [61.5, 63.7, 65.9].forEach(x => { b.box(x - .05, 0, z - .05, x + .05, 1, z + .05, '#8B8F96', 0, 'b'); b.box(x - .1, 0, z - .45, x + .1, .1, z + .45, '#5D6975', 0, 'b'); }); papan(b, 63.7, 1.05, z, 1.2, 1.2, 'xM', 0, false); });
+      [[72.4, 180.2], [3, 125.9]].forEach(p => { b.cyl(p[0], p[1], .05, 0, 2.2, 6, '#9DA3A8', 6); papan(b, p[0], 2.1, p[1], 3.4, .5, 'mS', 0, false); papan(b, p[0], 2.7, p[1], 1.1, 1.1, 'xM', 0, false); });
       /* khemah 1, 2, 3 */
       T.khemah.forEach((x, i) => { dirian(b, x - 2.3, 140, x + 2.3, 144.4, .05, 2.5, '#35CBD3', { n: 1, tiang: '#E6EAEC', pitch: .75, rabung: false }); papan(b, x, 2.75, 144.95, 2.7, .95, 'k' + (i + 1), 0, false); });
       /* tempat menunggu: jalur merah jambu, jingga, kuning seperti dalam pelan */
@@ -484,7 +496,7 @@ window.SKQR = function (teks) {
       const t = (x, z, s, sink) => { const c = H[Math.floor(rr(0, 4))]; L.dekat.push(x, -s * sink, z, s, rr(0, 6.28), .5, 0, 0, c[0] * rr(.9, 1.1), c[1] * rr(.9, 1.1), c[2], 1); };
       const semak = (x0, z0, x1, z1, k = .34) => { const n = Math.round((x1 - x0) * (z1 - z0) * k); for (let i = 0; i < n; i++) t(rr(x0, x1), rr(z0, z1), rr(2.1, 3.3), .36); };
       semak(-44, 118, -36, 240, .2); semak(-20, 134, -11, 178, .3); semak(6, 174, 43.5, 178.4, .42); semak(60.6, 174, 71.5, 178.4, .42); semak(48, 129.4, 58.4, 135.2, .5); semak(69.6, 126.8, 72, 150, .7); semak(70.6, 150, 72, 171, .8); semak(-18, 192.5, 120, 196.5, .2); semak(58, 110, 72.6, 115.4, .4);
-      [[-40, 130], [-41, 150], [-40, 170], [-15.5, 142], [-15.5, 160], [84.6, 120], [90, 117], [12, 176.4], [26, 176.4], [39, 176.4], [66, 176.4], [53.5, 132], [64, 112.6], [20, 200], [48, 202], [76, 200], [100, 203], [-4, 203], [34, 207], [62, 208], [90, 210], [33, 106.4], [41, 106], [50, 105.6], [59, 105.8], [68, 105]].forEach(p => t(p[0], p[1], rr(6, 9), 0));
+      [[-40, 130], [-41, 150], [-40, 170], [-15.5, 142], [-15.5, 160], [84.6, 120], [90, 117], [12, 176.4], [26, 176.4], [39, 176.4], [66, 176.4], [64, 112.6], [20, 200], [48, 202], [76, 200], [100, 203], [-4, 203], [34, 207], [62, 208], [90, 210], [33, 106.4], [41, 106], [50, 105.6], [59, 105.8], [68, 105]].forEach(p => t(p[0], p[1], rr(6, 9), 0));
       /* kereta ibu bapa yang sudah meletak kenderaan */
       const W = [[.92, .92, .93], [.72, .74, .77], [.16, .16, .18], [.7, .1, .12], [.14, .28, .55], [.38, .4, .44], [.85, .86, .88]];
       T.parkir = []; for (let i = 0; i < 12; i++) { if (rr(0, 1) < .6) T.parkir.push([9.35 + i * 2.7, 169, Math.PI, W[Math.floor(rr(0, 7))]]); if (rr(0, 1) < .5) T.parkir.push([9.35 + i * 2.7, 155.6, 0, W[Math.floor(rr(0, 7))]]); }
@@ -1223,7 +1235,9 @@ window.SKQR = function (teks) {
     highway: new Laluan('highway', [[JAUH, 187.5], [-1.5, 187.5, 6], ...khemah]),
     lama: new Laluan('lama', [[-30.5, 250], [-30.5, 182.5, 7], [-1.5, 182.5, 4.6], ...khemah]),
     lalu: new Laluan('lalu', [[JAUH, 187.5], [-25.5, 187.5, 6], [-25.5, 250]]),
-    van: new Laluan('van', [[JAUH, 187.5], [75.5, 187.5, 6.5], [75.5, 122.7, 5], [63.7, 122.7, 5], [63.7, 146.5, 5], [54.4, 152, 5], [54.4, 182.5, 5], [JAUH, 182.5]]),
+/* van ikut giliran kereta ke khemah, kemudian keluar di lorong sebelah kanan */
+    vanA: new Laluan('vanA', [[JAUH, 187.5], [-1.5, 187.5, 6], [-1.5, zk, 5], [54.4, zk, 5], [54.4, 182.5, 5], [JAUH, 182.5]]),
+    vanB: new Laluan('vanB', [[-30.5, 250], [-30.5, 182.5, 7], [-1.5, 182.5, 5], [-1.5, zk, 5], [54.4, zk, 5], [54.4, 182.5, 5], [JAUH, 182.5]]),
     motor: new Laluan('motor', [[JAUH, 187.5], [75.5, 187.5, 6.5], [75.5, 122.7, 5], [37, 122.7, 2.2], [37, 118.5, 2.2], [79.5, 118.5, 5], [79.5, 182.5, 5], [JAUH, 182.5]]),
     /* jalan di hadapan Tempat Menunggu A untuk motosikal sahaja, jadi kereta guru masuk melalui jalan pagar */
     guruA: new Laluan('guruA', [[JAUH, 187.5], [-6.5, 187.5, 6], [-6.5, 106, 6], [-15, 98, 6], [-20, 86, 6], [-24, 62, 8], [-30, 40, 8], [-32, 0]]),
@@ -1235,11 +1249,10 @@ window.SKQR = function (teks) {
   /* hentian: kedudukan berhenti setiap laluan, yang paling hadapan dahulu */
   const HENTI = {
     kereta: { titik: T.khemah.map(x => [x, zk]), tunggu: [20.5, zk] },
-    van: { titik: [[54.4, 166.5], [54.4, 158.6]], tunggu: [60.5, 148.4] },
     motor: { titik: T.motor.map(x => [x, 118.5]), tunggu: [40, 118.5] }
   };
   for (const h of Object.values(HENTI)) { h.seterusnya = 0; h.aktif = 0; }
-  const jenisHenti = { highway: 'kereta', lama: 'kereta', van: 'van', motor: 'motor' };
+  const jenisHenti = { highway: 'kereta', lama: 'kereta', vanA: 'kereta', vanB: 'kereta', motor: 'motor' };
   for (const [n, j] of Object.entries(jenisHenti)) { const p = LAL[n], h = HENTI[j]; p.henti = h.titik.map(t => p.dekat(t[0], t[1])); p.tunggu = p.dekat(...h.tunggu); }
 
   /* ---------- laluan murid ---------- */
@@ -1301,7 +1314,7 @@ window.SKQR = function (teks) {
     /* halangan di hadapan sepanjang laluan sendiri */
     const pandang = Math.min(24, 5 + c.v * c.v / (2 * B0) + c.v * 1.4 + 3);
     const calon = []; for (const d of kend) if (d !== c && hyp(d.x - c.x, d.z - c.z) < pandang + 8) calon.push(d);
-    if (calon.length) { luar: for (let u = 0; u <= pandang; u += .5) { const x = p.x(depan + u), z = p.z(depan + u); if (depan + u > p.L) break; for (const d of calon) { const q = d.L / 2 - .5, sx = Math.sin(d.r), cz = Math.cos(d.r); for (let e = -1; e <= 1; e++) if (hyp(d.x + sx * q * e - x, d.z + cz * q * e - z) < 1.45) { if (d.p === p && d.s < c.s) continue; jarak = Math.min(jarak, u - .9); break luar; } } } }
+    if (calon.length) { luar: for (let u = 0; u <= pandang; u += .5) { const x = p.x(depan + u), z = p.z(depan + u); if (depan + u > p.L) break; for (const d of calon) { const q = d.L / 2 - .5, sx = Math.sin(d.r), cz = Math.cos(d.r); for (let e = -1; e <= 1; e++) if (hyp(d.x + sx * q * e - x, d.z + cz * q * e - z) < 1.45) { if (d.p === p && d.s < c.s) continue; jarak = Math.min(jarak, u - .5); break luar; } } } }
     /* murid di laluan */
     for (const m of orang) if (hyp(m.x - c.x, m.z - c.z) < 11) for (let u = 0; u < 6; u += .6) if (hyp(m.x - p.x(depan + u), m.z - p.z(depan + u)) < 1.15) { jarak = Math.min(jarak, u - 1.2); break; }
     /* simpang */
@@ -1323,20 +1336,19 @@ window.SKQR = function (teks) {
 
   /* menurunkan murid (hadir) atau mengambil murid (pulang) di hentian */
   function layan(c, dt) {
-    c.tH += dt; const j = jenisHenti[c.p.nama], siap = () => { c.pintu = Math.max(0, c.pintu - dt * 2); if (c.pintu <= 0) { c.selesai = true; stat[j]++; if (j === 'kereta') { stat.tJumlah += S.t - (c.tMasuk || c.mula); stat.tBil++; } } };
+    c.tH += dt; const j = c.jenis, siap = () => { c.pintu = Math.max(0, c.pintu - dt * 2); if (c.pintu <= 0) { c.selesai = true; stat[j]++; if (j !== 'motor') { stat.tJumlah += S.t - (c.tMasuk || c.mula); stat.tBil++; } } };
     if (c.tH > .4 && !c.tutup) c.pintu = Math.min(1, c.pintu + dt * 2.4); if (c.tutup) return siap();
     const pintu = ruang(c, j === 'van' ? .2 : j === 'motor' ? -.3 : -.55, j === 'motor' ? .8 : 1.45);
     if (c.arah === 'hadir') {
       if (c.pintu >= 1 && c.muat > 0 && c.tH > 1) { c.muat--; c.tH = j === 'van' ? .15 : 0; if (c.pintu >= 1) c.tH = Math.max(c.tH, .2);
         const sek = keSekolah(); let P;
         if (j === 'motor') P = [t(c.x + rr(-.5, .5), 115.2), t(33, 113.4), ...sek.slice(3)];
-        else if (j === 'van') P = [t(pintu[0] + .3, c.z - 3.4, { t: 1 }), t(55.4, 154.4), t(51, 149.8, { t: 1 }), t(51, 138.1, { s: 1 }), t(27, 138.1, { s: 1 }), ...DARAT.slice(1).map(p => t(...p)), ...sek];
         else P = [t(c.x - .5 + rr(-.3, .3), 142.4), ...T.khemah.filter(x => x < c.x - 3).map(x => t(x, 142.4, { s: 1 })), ...DARAT.map(p => t(...p)), ...sek];
         murid(pintu[0], pintu[1], P, { tamat: habis, r: c.r + 1.57, dari: c }); }
       if (c.muat === 0) { c.tAkhir = (c.tAkhir || 0) + dt; if (c.tAkhir > 1.5 && !orang.some(m => m.dari === c && hyp(m.x - c.x, m.z - c.z) < 2.3)) c.tutup = true; }
     } else {
       if (c.pintu >= 1) { while (c.dipanggil < c.tp) { const ada = orang.filter(m => m.sedia === (j === 'motor' ? 'A' : 'B')).sort((a, b) => a.sejak - b.sejak)[0]; if (!ada) break; c.dipanggil++; ada.sedia = null; ada.tempat = null; ada.ox = rr(-.3, .3); ada.lewat = c.dipanggil * .5;
-          ada.P = j === 'motor' ? [t(c.x, 115.4, { s: 1 }), t(pintu[0], pintu[1], { t: 1 })] : j === 'van' ? [t(26, 138.1, { s: 1 }), t(51, 138.1, { s: 1 }), t(51, 149.8, { t: 1 }), t(55.4, 154.4), t(pintu[0] + .3, c.z - 3.4, { t: 1 }), t(pintu[0], pintu[1], { t: 1 })] : [...T.khemah.slice().reverse().filter(x => x <= c.x + 1).map(x => t(x - .6, 142.4, { s: 1 })), t(pintu[0], pintu[1], { t: 1 })]; ada.k = 0;
+          ada.P = j === 'motor' ? [t(c.x, 115.4, { s: 1 }), t(pintu[0], pintu[1], { t: 1 })] : [...T.khemah.slice().reverse().filter(x => x <= c.x + 1).map(x => t(x - .6, 142.4, { s: 1 })), t(pintu[0], pintu[1], { t: 1 })]; ada.k = 0;
           ada.tamat = m => { m.hilang = true; c.naik++; c.muat++; stat.murid++; }; } }
       const cukup = c.naik >= c.tp || (c.naik > 0 && c.naik === c.dipanggil && c.tH > 16); if (cukup) { c.tAkhir = (c.tAkhir || 0) + dt; if (c.tAkhir > .8) c.tutup = true; }
     }
@@ -1354,8 +1366,8 @@ window.SKQR = function (teks) {
 
   function langkah(dt) {
     S.t += dt; S.dt = dt; stat.t += dt; const J = TAHAP[S.trafik], hadir = S.mod === 'hadir';
-    const masuk = kend.filter(c => jenisHenti[c.p.nama] === 'kereta' && !c.selesai); if (masuk.length < J.maks && kpd('k', J.k)) { const l = rnd() < .5 ? 'highway' : 'lama'; kenderaan('kereta', l) || kenderaan('kereta', l === 'lama' ? 'highway' : 'lama'); }
-    if (kend.filter(c => c.jenis === 'van' && !c.selesai).length < 3 && kpd('v', J.v)) kenderaan('van', 'van');
+    const masuk = kend.filter(c => c.jenis === 'kereta' && c.p.henti && !c.selesai); if (masuk.length < J.maks && kpd('k', J.k)) { const l = rnd() < .5 ? 'highway' : 'lama'; kenderaan('kereta', l) || kenderaan('kereta', l === 'lama' ? 'highway' : 'lama'); }
+    if (kend.filter(c => c.jenis === 'van' && !c.selesai).length < 3 && kpd('v', J.v)) kenderaan('van', rnd() < .6 ? 'vanA' : 'vanB');
     if (kend.filter(c => c.jenis === 'motor' && !c.selesai).length < 4 && kpd('m', J.m)) kenderaan('motor', 'motor');
     if (kpd('l', [16, 11, 9][S.trafik])) kenderaan('kereta', 'lalu');
     if (hadir && kpd('g', J.g)) kenderaan('kereta', rnd() < .6 ? 'guruA' : 'guruB');
@@ -1461,7 +1473,7 @@ window.SKQR = function (teks) {
   const PANDANG = {
     semua: () => ({ yaw: rad(sempit() ? 8 : 20), pit: rad(sempit() ? 52 : 40), dist: jauh(132), tx: 31, ty: 0, tz: sempit() ? 150 : 148 }),
     khemah: () => ({ yaw: rad(sempit() ? 84 : 74), pit: rad(21), dist: jauh(25), tx: 37, ty: .8, tz: 145.6 }),
-    van: () => ({ yaw: rad(-52), pit: rad(30), dist: jauh(40), tx: 55, ty: 1, tz: 158 }),
+    motor: () => ({ yaw: rad(-16), pit: rad(33), dist: jauh(52), tx: 60, ty: 1, tz: 129 }),
     lintas: () => ({ yaw: rad(48), pit: rad(23), dist: jauh(38), tx: 18, ty: 1, tz: 123 }),
     pagar: () => ({ yaw: rad(-20), pit: rad(20), dist: jauh(54), tx: 3, ty: 2, tz: 124 }),
     atas: () => ({ yaw: 0, pit: 1.553, dist: Math.max(132 / (2 * TAN * (W / H)), 100 / (2 * TAN)) * 1.06, tx: 33, ty: 0, tz: 149 })
@@ -1494,12 +1506,12 @@ window.SKQR = function (teks) {
   /* ---------- label tempat ---------- */
   const LBL = [
     ['Khemah 1', T.khemah[0], 4.6, 142.2, 1], ['Khemah 2', T.khemah[1], 4.6, 142.2, 1], ['Khemah 3', T.khemah[2], 4.6, 142.2, 1], ['Tempat menunggu B', 20.5, 4.4, 142.2, 1], ['Tempat menunggu A', 27, 4.8, 112.8, 1], ['Lintasan pejalan kaki', 17.2, 1, 122, 1], ['Tempat berbumbung', 17.4, 4.2, 133.2, 2], ['Tempat turun bermotor', 48, 2.9, 112, 1],
-    ['Surau RnR', 21.8, 7, 98.6, 1], ['Pondok Pengawal', 9, 5, 113, 1], ['Padang', 52, 1, 84, 1], ['Kawasan Sekolah', 2, 15, 20, 1], ['Kawasan Perumahan', 94, 6.5, 152, 1], ['Tidak dibenarkan parking', -28, 3.6, 151, 1], ['Dari perumahan', 88, 1.5, 181, 1], ['Dari laluan lama', -28, 1.5, 181, 1], ['Petak van', 65, 4, 162, 2]
-  ].map(a => { const e = document.createElement('span'); e.textContent = a[0]; if (a[0].startsWith('Dari')) e.className = 'arah'; $('#label').appendChild(e); return { e, p: [a[1], a[2], a[3]], u: a[4], w: 0 }; });
+    ['Surau RnR', 21.8, 7, 98.6, 1], ['Pondok Pengawal', 9, 5, 113, 1], ['Padang', 52, 1, 84, 1], ['Kawasan Sekolah', 2, 15, 20, 1], ['Kawasan Perumahan', 94, 6.5, 152, 1], ['Tidak dibenarkan parking', -28, 3.6, 151, 1], ['Dari perumahan', 88, 1.5, 181, 1], ['Dari laluan lama', -28, 1.5, 181, 1], ['Petak van', 65, 4, 162, 2], ['Kereta dan van dilarang masuk', 63.7, 2.6, 133, 1, 'larang'], ['Motosikal sahaja', 77.5, 1.2, 171, 1, 'arah'], ['Motosikal sahaja', 31, 1.2, 122, 1, 'arah']
+  ].map(a => { const e = document.createElement('span'); e.textContent = a[0]; if (a[5] || a[0].startsWith('Dari')) e.className = a[5] || 'arah'; $('#label').appendChild(e); return { e, p: [a[1], a[2], a[3]], u: a[4], w: 0 }; });
   const lblGuru = GURU.slice(0, 3).map(g => { const e = document.createElement('span'); e.textContent = g.n; e.className = 'guru ' + g.mod; $('#label').appendChild(e); return { e, g, p: [g.x, (g.y || .1) + 2.3, g.z], u: 0, w: 0 }; });
   let kadarL = 0;
   function kemasLabel() {
-    const pa = $('#angka').getBoundingClientRect(), ada = pa.width ? [[pa.left, pa.top, pa.right, pa.bottom]] : []; for (const l of [...lblGuru, ...LBL]) { let ok = label && !(l.g && l.g.mod !== M.S.mod), q = null; if (ok && l.u === 2 && K.dist > 90) ok = false; if (ok && l.g && K.dist > 190) ok = false; if (ok) { q = unjur(...l.p); ok = q && q[0] > 10 && q[0] < W - 10 && q[1] > 64 && q[1] < H - 90 && q[2] < 260; }
+    const pa = $('#angka').getBoundingClientRect(), ada = pa.width ? [[pa.left, pa.top, pa.right, pa.bottom]] : []; for (const l of [...lblGuru, ...LBL]) { let ok = label && !(l.g && l.g.mod !== M.S.mod), q = null; if (ok && l.u === 2 && K.dist > 90) ok = false; if (ok && l.g && K.dist > 190) ok = false; if (ok) { q = unjur(...l.p); ok = q && q[0] > 10 && q[0] < W - 10 && q[1] > 64 && q[1] < H - 90 && q[2] < 430; }
       if (ok) { if (!l.w) l.w = l.e.offsetWidth || 90; const x = q[0] - l.w / 2, y = q[1] - 26, r = [x - 3, y - 2, x + l.w + 3, y + 26]; if (x < 4 || x + l.w > W - 4 || ada.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1])) ok = false; else { ada.push(r); l.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
       if (l.ok !== ok) { l.ok = ok; l.e.style.opacity = ok ? 1 : 0; } }
   }
@@ -1516,7 +1528,7 @@ window.SKQR = function (teks) {
   $('#zin').onclick = () => zum(.78); $('#zut').onclick = () => zum(1.28);
   addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); jeda(!main); } });
   const masa = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); let tA = 0;
-  function angka(paksa) { const now = performance.now(); if (!paksa && now - tA < 250) return; tA = now; const s = M.stat, v = { aKereta: s.kereta, aMurid: s.murid, aBaris: M.baris(), aPurata: s.tBil ? masa(s.tJumlah / s.tBil) : '–', aMasa: masa(s.t) }; for (const k in v) { const e = $('#' + k); if (e.textContent !== String(v[k])) e.textContent = v[k]; } $('#nMurid').textContent = M.S.mod === 'hadir' ? 'Murid tiba di sekolah' : 'Murid sudah naik kenderaan';
+  function angka(paksa) { const now = performance.now(); if (!paksa && now - tA < 250) return; tA = now; const s = M.stat, v = { aKereta: s.kereta + s.van, aMurid: s.murid, aBaris: M.baris(), aPurata: s.tBil ? masa(s.tJumlah / s.tBil) : '–', aMasa: masa(s.t) }; for (const k in v) { const e = $('#' + k); if (e.textContent !== String(v[k])) e.textContent = v[k]; } $('#nMurid').textContent = M.S.mod === 'hadir' ? 'Murid tiba di sekolah' : 'Murid sudah naik kenderaan';
     if (ikut) { const c = ikut, n = { kereta: 'Kereta', van: 'Van', motor: 'Motosikal' }[c.jenis], j = M.jenisHenti[c.p.nama]; $('#status').textContent = n + ': ' + (!j ? (c.p.nama === 'lalu' ? 'melalui jalan besar' : 'guru menuju pintu pagar') : c.henti && !c.selesai ? (M.S.mod === 'hadir' ? 'murid sedang turun' : 'murid sedang naik') + (j === 'kereta' ? ' di Khemah ' + (c.slot + 1) : '') : c.selesai ? 'keluar mengikut anak panah ke arah perumahan' : c.slot !== undefined ? 'menuju ' + (j === 'kereta' ? 'Khemah ' + (c.slot + 1) : 'tempat turun') : c.v < .5 ? 'menunggu giliran' : 'menuju sekolah'); } }
 
   /* ---------- gelung ---------- */
